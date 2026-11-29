@@ -1,0 +1,46 @@
+# Сменете base_url, ако домейнът е различен (същият като SITE_URL в src/config.ts).
+backend:
+  name: github
+  repo: Angelvalkov2003/havi24
+  branch: main
+  base_url: https://havi24.bg
+  auth_endpoint: api/auth
+  commit_messages:
+    create: "Add repair {{slug}}"
+    update: "Update repair {{slug}}"
+    delete: "Delete repair {{slug}}"
+    uploadMedia: "Upload {{path}}"
+    deleteMedia: "Delete {{path}}"
+
+locale: bg
+site_url: https://havi24.bg
+display_url: https://havi24.bg
+logo_url: /logo.png
+
+media_folder: public/uploads/remonti
+public_folder: /uploads/remonti
+
+collections:
+  - name: remonti
+    label: Извършени ремонти
+    label_singular: Ремонт
+    folder: src/content/remonti
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    sortable_fields: [date, title, brand]
+    summary: "{{date | date('DD.MM.YYYY')}} · {{brand}} {{model}} — {{title}}"
+    fields:
+      - { label: Заглавие, name: title, widget: string }
+      - { label: Дата, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false }
+      - { label: Марка, name: brand, widget: string, hint: "напр. Caterpillar, JCB, John Deere" }
+      - { label: Модел, name: model, widget: string }
+      - { label: Описание на проблема, name: problem, widget: text }
+      - { label: Извършена услуга, name: service, widget: text }
+      - { label: Основна снимка, name: cover, widget: image, hint: "Препоръчително хоризонтална снимка, до 2 MB" }
+      - label: Галерия
+        name: gallery
+        widget: list
+        required: false
+        field: { label: Снимка, name: image, widget: image }
+      - { label: Видео (YouTube или Facebook линк), name: video, widget: string, required: false, hint: "Не качвайте видео файлове — само линк." }
+      - { label: Допълнителен текст, name: body, widget: markdown, required: false }

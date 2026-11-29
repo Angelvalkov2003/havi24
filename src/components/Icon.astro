@@ -1,0 +1,13 @@
+---
+interface Props { name: string; class?: string; size?: number; }
+const { name, class: cls = '', size = 24 } = Astro.props;
+const icons = import.meta.glob<string>('/node_modules/lucide-static/icons/*.svg', { query: '?raw', import: 'default' });
+const facebook = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.33-.04-1.57-.14-2.88-.14C11.9 2 10 3.66 10 6.7v2.8H7v4h3V22h4z"/></svg>';
+let svg = name === 'facebook' ? facebook : await icons[`/node_modules/lucide-static/icons/${name}.svg`]?.();
+if (!svg) throw new Error(`Unknown icon: ${name}`);
+svg = svg
+  .replace(/<!--.*?-->/s, '')
+  .replace(/\s(width|height|class)="[^"]*"/g, '')
+  .replace('<svg', `<svg width="${size}" height="${size}" class="${cls}" aria-hidden="true" focusable="false"`);
+---
+<Fragment set:html={svg} />

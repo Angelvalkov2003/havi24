@@ -1,0 +1,326 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import RepairCard from '../components/RepairCard.astro';
+import { COMPANY } from '../config';
+import hero from '../assets/images/hero.webp';
+import zaNas from '../assets/images/za-nas.webp';
+import mobilen from '../assets/images/mobilen-servis.webp';
+import diag from '../assets/images/diagnostika.webp';
+
+const latest = (await getCollection('remonti')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+
+const services = [
+  { icon: 'cog', title: 'Ремонт на двигатели', text: 'Диагностика, ремонт и профилактика на дизелови двигатели — горивна система, турбокомпресори, охлаждане.' },
+  { icon: 'gauge', title: 'Хидравлични системи', text: 'Откриване на течове, проверка на налягането, ремонт на помпи, разпределители и хидроцилиндри.' },
+  { icon: 'zap', title: 'Електрика и електроника', text: 'Отстраняване на електрически повреди, сензори, кабелни снопове и електронни управляващи модули.' },
+  { icon: 'settings', title: 'Трансмисии и ходова част', text: 'Ремонт на скоростни кутии, мостове, редуктори и ходова част на верижна и колесна техника.' },
+  { icon: 'wrench', title: 'Профилактика и обслужване', text: 'Планово техническо обслужване, смяна на масла и филтри според изискванията на производителя.' },
+  { icon: 'truck', title: 'Аварийна помощ на място', text: 'Мобилен екип, който пристига на обекта и възстановява работата на машината без транспорт до сервиз.' },
+];
+
+const software = ['Jaltest', 'CAT ET', 'Cummins INSITE', 'MAN-cats', 'Xentry', 'Thinktool'];
+
+const brands = ['Caterpillar', 'Komatsu', 'JCB', 'Volvo CE', 'Hitachi', 'Liebherr', 'Case', 'New Holland', 'John Deere', 'CLAAS', 'Fendt', 'Massey Ferguson', 'Doosan', 'Hyundai', 'Bobcat', 'Hamm', 'Bomag', 'Wirtgen', 'Mercedes-Benz', 'MAN', 'Scania', 'DAF', 'Iveco', 'Cummins', 'Perkins', 'Deutz'];
+
+const why = [
+  { icon: 'clock', title: '24/7 на разположение', text: 'Аварията не чака работно време. Ние също.' },
+  { icon: 'route', title: 'Цяла България', text: 'Мобилен сервиз, който идва при машината ви, където и да е тя.' },
+  { icon: 'laptop', title: 'Професионална диагностика', text: 'Оригинален и мултимарков софтуер за точно откриване на повредата.' },
+  { icon: 'timer', title: 'Минимален престой', text: 'Бърза реакция и ремонт на място — машината ви се връща в работа по-бързо.' },
+  { icon: 'package', title: 'Резервни части', text: 'Осигуряваме нужните части по каталожен или сериен номер.' },
+  { icon: 'badge-check', title: 'Опит и отговорност', text: 'Прозрачна комуникация и ясна информация за всеки извършен ремонт.' },
+];
+
+const homeLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: COMPANY.name,
+  inLanguage: 'bg-BG',
+};
+---
+<Layout
+  title="ХАВИ 24 — Сервиз за строителна и тежка техника в Пловдив | 24/7"
+  description="Мобилен сервиз 24/7 за строителна, селскостопанска, пътностроителна и тежкотоварна техника. Компютърна диагностика на багери, ремонт и резервни части. База Пловдив, цяла България."
+  jsonLd={homeLd}
+>
+  <!-- HERO -->
+  <section class="relative isolate flex min-h-[100svh] items-end overflow-hidden pb-16 pt-32 sm:items-center sm:pb-24">
+    <Image src={hero} alt="Сервизен екип на ХАВИ 24 ремонтира тежка строителна техника" width={2200} widths={[640, 1024, 1600, 2200]} sizes="100vw" loading="eager" fetchpriority="high" class="absolute inset-0 -z-20 h-full w-full object-cover" />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/75 to-ink/40" aria-hidden="true"></div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink/90 via-ink/40 to-transparent" aria-hidden="true"></div>
+    <div class="grid-bg absolute inset-0 -z-10 opacity-60" aria-hidden="true"></div>
+    <div class="container-x">
+      <div class="max-w-4xl">
+        <p class="reveal eyebrow">ХАВИ 24 ООД · Пловдив · Цяла България</p>
+        <h1 class="reveal mt-6 text-[2.5rem] font-bold leading-[1.02] text-white sm:text-6xl lg:text-7xl xl:text-8xl" style="--d:80ms">
+          Мобилен сервиз <span class="text-accent">24/7</span> за тежка техника
+        </h1>
+        <p class="reveal lead mt-6 max-w-2xl sm:text-xl" style="--d:160ms">Диагностика, ремонт и резервни части за строителна, селскостопанска, пътностроителна и тежкотоварна техника — на място, където е машината ви.</p>
+        <div class="reveal mt-10 flex flex-col gap-3 sm:flex-row" style="--d:240ms">
+          <a href={COMPANY.phoneHref} class="btn btn-primary !px-8 !py-4 text-base"><Icon name="phone" size={20} />Обади се</a>
+          <a href={COMPANY.viber} class="btn btn-viber !px-8 !py-4 text-base"><Icon name="message-circle" size={20} />Пиши във Viber</a>
+        </div>
+      </div>
+      <dl class="reveal mt-16 grid max-w-3xl grid-cols-3 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10" style="--d:320ms">
+        <div class="bg-ink/70 p-4 backdrop-blur sm:p-6"><dt class="text-xs text-graphite-300 sm:text-sm">Разположение</dt><dd class="mt-1 font-display text-xl font-semibold text-white sm:text-3xl">24/7</dd></div>
+        <div class="bg-ink/70 p-4 backdrop-blur sm:p-6"><dt class="text-xs text-graphite-300 sm:text-sm">Покритие</dt><dd class="mt-1 font-display text-xl font-semibold text-white sm:text-3xl">Цяла БГ</dd></div>
+        <div class="bg-ink/70 p-4 backdrop-blur sm:p-6"><dt class="text-xs text-graphite-300 sm:text-sm">Диагностика</dt><dd class="mt-1 font-display text-xl font-semibold text-white sm:text-3xl">6+ системи</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ЗА НАС -->
+  <section id="za-nas" class="py-24 sm:py-32">
+    <div class="container-x grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+      <div class="reveal relative">
+        <Image src={zaNas} alt="Техник на ХАВИ 24 при работа по строителна машина" width={1100} widths={[480, 800, 1100]} sizes="(min-width: 1024px) 45vw, 100vw" class="aspect-[4/5] w-full rounded-3xl object-cover" />
+        <div class="absolute -bottom-6 -right-2 rounded-2xl border border-white/10 bg-graphite-900 p-5 shadow-2xl sm:-right-6 sm:p-6">
+          <p class="font-display text-3xl font-bold text-accent">24/7</p>
+          <p class="mt-1 text-sm text-graphite-300">мобилно обслужване</p>
+        </div>
+      </div>
+      <div>
+        <p class="reveal eyebrow">За нас</p>
+        <h2 class="reveal h2 mt-5">Машината ви работи — ние се грижим тя да не спира.</h2>
+        <div class="reveal mt-6 space-y-4 lead" style="--d:100ms">
+          <p>ХАВИ 24 ООД е сервиз за строителна, селскостопанска, пътностроителна и тежкотоварна техника с база в Пловдив. Работим с мобилни екипи, оборудвани за диагностика и ремонт на място, в цяла България.</p>
+          <p>Знаем, че всеки час престой струва пари. Затова реагираме бързо, откриваме повредата с професионален софтуер и отстраняваме проблема възможно най-ефективно — на обекта, в полето или в базата ни.</p>
+        </div>
+        <ul class="reveal mt-8 grid gap-3 sm:grid-cols-2" style="--d:160ms">
+          {['Строителна техника', 'Селскостопанска техника', 'Пътностроителна техника', 'Тежкотоварни автомобили'].map((t) => (
+            <li class="flex items-center gap-3 rounded-xl border border-white/10 bg-graphite-900/60 px-4 py-3 text-sm font-semibold text-white"><Icon name="check" size={18} class="text-accent" />{t}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- УСЛУГИ -->
+  <section id="uslugi" class="relative border-y border-white/5 bg-graphite-950 py-24 sm:py-32">
+    <div class="grid-bg absolute inset-0 opacity-50" aria-hidden="true"></div>
+    <div class="container-x relative">
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div class="max-w-2xl">
+          <p class="reveal eyebrow">Сервизни услуги</p>
+          <h2 class="reveal h2 mt-5">Пълен сервиз за тежка техника</h2>
+        </div>
+        <p class="reveal lead max-w-md">От рутинна профилактика до сложни аварийни ремонти — всичко, от което машината ви има нужда.</p>
+      </div>
+      <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {services.map((s, i) => (
+          <article class="reveal card group" style={`--d:${(i % 3) * 80}ms`}>
+            <div class="icon-box transition group-hover:bg-accent group-hover:text-ink"><Icon name={s.icon} /></div>
+            <h3 class="mt-6 text-lg font-semibold text-white">{s.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-graphite-300">{s.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ДИАГНОСТИКА -->
+  <section id="diagnostika" class="py-24 sm:py-32">
+    <div class="container-x grid items-center gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+      <div>
+        <p class="reveal eyebrow">Компютърна диагностика</p>
+        <h2 class="reveal h2 mt-5">Точна диагноза, преди да се хванем за ключа.</h2>
+        <p class="reveal lead mt-6" style="--d:100ms">Използваме оригинален и професионален мултимарков диагностичен софтуер за двигатели, трансмисии, хидравлика и електронни системи. Четем и изчистваме кодове за грешки, следим параметри в реално време и извършваме калибровки и настройки.</p>
+        <ul class="reveal mt-8 space-y-3 text-graphite-100" style="--d:160ms">
+          {['Компютърна диагностика на багери, товарачи, трактори и камиони', 'Анализ на грешки и параметри в реално време', 'Калибровки, тестове и настройки на системите'].map((t) => (
+            <li class="flex gap-3"><Icon name="check" size={20} class="mt-0.5 shrink-0 text-accent" />{t}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="reveal relative" style="--d:120ms">
+        <Image src={diag} alt="Компютърна диагностика на тежка техника с лаптоп и диагностичен софтуер" width={1200} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 50vw, 100vw" class="aspect-[4/3] w-full rounded-3xl object-cover" />
+        <div class="absolute -left-2 -top-5 flex items-center gap-3 rounded-2xl border border-white/10 bg-graphite-900/95 px-5 py-4 backdrop-blur sm:-left-6">
+          <span class="icon-box !h-10 !w-10"><Icon name="cpu" size={20} /></span>
+          <span class="text-sm font-semibold text-white">Мултимаркова<br />диагностика</span>
+        </div>
+      </div>
+    </div>
+    <div class="marquee mt-20 overflow-hidden border-y border-white/10 bg-graphite-950 py-6" aria-label="Диагностичен софтуер">
+      <ul class="marquee-track flex w-max gap-4">
+        {[...software, ...software, ...software, ...software].map((s, i) => (
+          <li aria-hidden={i >= software.length ? 'true' : undefined} class="flex items-center gap-4 whitespace-nowrap font-display text-2xl font-semibold text-white/80 sm:text-3xl">
+            {s}<span class="h-2 w-2 rotate-45 bg-accent"></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- СОФТУЕР -->
+  <section id="softuer" class="pb-24 sm:pb-32">
+    <div class="container-x">
+      <div class="reveal relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-graphite-800 to-graphite-950 p-8 sm:p-14">
+        <div class="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent/15 blur-3xl" aria-hidden="true"></div>
+        <div class="relative grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+          <div>
+            <p class="eyebrow">Софтуерни решения и оптимизация</p>
+            <h2 class="h2 mt-5">Повече ефективност от всяка машина</h2>
+            <p class="lead mt-6">Предлагаме софтуерни решения и оптимизация на управляващите системи на техниката — за по-добра работа, по-ниски експлоатационни разходи и по-малко непланирани спирания.</p>
+          </div>
+          <div class="flex gap-4 rounded-2xl border border-accent/30 bg-accent/5 p-6">
+            <Icon name="shield-check" size={28} class="shrink-0 text-accent" />
+            <p class="text-sm leading-relaxed text-graphite-100">Всички софтуерни решения и промени се извършват при спазване на действащите законови изисквания.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- РЕЗЕРВНИ ЧАСТИ -->
+  <section id="chasti" class="border-y border-white/5 bg-graphite-950 py-24 sm:py-32">
+    <div class="container-x grid gap-14 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
+      <div>
+        <p class="reveal eyebrow">Резервни части</p>
+        <h2 class="reveal h2 mt-5">Нужна ви е част? Изпратете запитване.</h2>
+        <p class="reveal lead mt-6" style="--d:100ms">Осигуряваме резервни части за строителна, селскостопанска и тежкотоварна техника. Колкото по-подробна информация ни дадете — марка, модел, сериен и каталожен номер, снимка — толкова по-бързо ще открием точната част.</p>
+        <div class="reveal mt-10 space-y-4" style="--d:160ms">
+          <a href={COMPANY.phoneHref} class="flex items-center gap-4 rounded-2xl border border-white/10 p-5 transition hover:border-accent/50">
+            <span class="icon-box"><Icon name="phone" size={20} /></span>
+            <span><span class="block text-xs text-graphite-500">Или се обадете</span><span class="font-display text-lg font-semibold text-white">{COMPANY.phone}</span></span>
+          </a>
+        </div>
+      </div>
+      <form class="reveal card !bg-graphite-900 !p-6 hover:!border-white/10 sm:!p-10" action={`https://formsubmit.co/${COMPANY.email}`} method="POST" enctype="multipart/form-data" style="--d:120ms">
+        <input type="hidden" name="_subject" value="Запитване за резервна част — havi24" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_next" id="form-next" value="/blagodarim" />
+        <p class="hidden" aria-hidden="true"><label>Не попълвайте: <input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label></p>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div><label class="label" for="f-name">Име *</label><input class="field" id="f-name" name="Име" required autocomplete="name" placeholder="Вашето име" /></div>
+          <div><label class="label" for="f-phone">Телефон *</label><input class="field" id="f-phone" name="Телефон" type="tel" required autocomplete="tel" placeholder="+359 ..." /></div>
+          <div><label class="label" for="f-brand">Марка</label><input class="field" id="f-brand" name="Марка" placeholder="напр. Caterpillar" /></div>
+          <div><label class="label" for="f-model">Модел</label><input class="field" id="f-model" name="Модел" placeholder="напр. 320 GC" /></div>
+          <div><label class="label" for="f-serial">Сериен номер</label><input class="field" id="f-serial" name="Сериен номер" /></div>
+          <div><label class="label" for="f-part">Каталожен номер</label><input class="field" id="f-part" name="Каталожен номер" /></div>
+          <div class="sm:col-span-2"><label class="label" for="f-msg">Съобщение *</label><textarea class="field min-h-32" id="f-msg" name="Съобщение" required placeholder="Опишете каква част търсите"></textarea></div>
+          <div class="sm:col-span-2">
+            <label class="label" for="f-file">Снимка на частта</label>
+            <label for="f-file" class="flex cursor-pointer items-center gap-4 rounded-xl border border-dashed border-white/15 bg-graphite-950 px-4 py-4 text-sm text-graphite-300 transition hover:border-accent">
+              <Icon name="upload" size={20} class="text-accent" /><span id="f-file-name">Изберете файл (JPG, PNG, до 5 MB)</span>
+            </label>
+            <input class="sr-only" id="f-file" name="attachment" type="file" accept="image/*" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-8 w-full !py-4 text-base sm:w-auto">Изпрати запитване<Icon name="arrow-right" size={18} /></button>
+      </form>
+    </div>
+  </section>
+
+  <!-- МОБИЛЕН СЕРВИЗ -->
+  <section id="mobilen-servis" class="relative isolate overflow-hidden py-28 sm:py-40">
+    <Image src={mobilen} alt="Мобилен сервиз на ХАВИ 24 на обект с тежка техника" width={2200} widths={[640, 1024, 1600, 2200]} sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover" />
+    <div class="absolute inset-0 -z-10 bg-ink/80" aria-hidden="true"></div>
+    <div class="container-x">
+      <div class="max-w-3xl">
+        <p class="reveal eyebrow">Мобилен сервиз 24/7</p>
+        <h2 class="reveal h2 mt-5 !text-4xl sm:!text-5xl lg:!text-6xl">Идваме при машината. Денем и нощем.</h2>
+        <p class="reveal lead mt-6" style="--d:100ms">Нашите мобилни екипи са оборудвани с инструменти и диагностика за работа на място — на строителния обект, в полето или на пътя. Обслужваме клиенти в цяла България, 24 часа в денонощието, 7 дни в седмицата.</p>
+        <div class="reveal mt-10 flex flex-col gap-3 sm:flex-row" style="--d:160ms">
+          <a href={COMPANY.phoneHref} class="btn btn-primary !px-8 !py-4"><Icon name="phone" size={20} />Повикай сервиз</a>
+          <a href={COMPANY.viber} class="btn btn-ghost !px-8 !py-4"><Icon name="message-circle" size={20} />Viber</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- МАРКИ -->
+  <section id="marki" class="py-24 sm:py-32">
+    <div class="container-x">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="reveal eyebrow justify-center">Марки</p>
+        <h2 class="reveal h2 mt-5">Марки, които обслужваме</h2>
+        <p class="reveal lead mt-5">Работим с водещите производители на строителна, селскостопанска и тежкотоварна техника.</p>
+      </div>
+      <ul class="reveal mt-14 flex flex-wrap justify-center gap-3" style="--d:100ms">
+        {brands.map((b) => (
+          <li class="rounded-full border border-white/10 bg-graphite-900 px-5 py-2.5 font-display text-sm font-medium tracking-wide text-graphite-100 transition hover:-translate-y-0.5 hover:border-accent hover:text-accent sm:text-base">{b}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ЗАЩО -->
+  <section id="zashto" class="border-y border-white/5 bg-graphite-950 py-24 sm:py-32">
+    <div class="container-x">
+      <div class="max-w-2xl">
+        <p class="reveal eyebrow">Защо ХАВИ 24</p>
+        <h2 class="reveal h2 mt-5">Партньор, на когото можете да разчитате</h2>
+      </div>
+      <div class="mt-14 grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+        {why.map((w, i) => (
+          <article class="reveal group bg-graphite-950 p-8 transition hover:bg-graphite-900 sm:p-10" style={`--d:${(i % 3) * 80}ms`}>
+            <div class="flex items-center justify-between">
+              <span class="icon-box transition group-hover:bg-accent group-hover:text-ink"><Icon name={w.icon} /></span>
+              <span class="font-display text-sm text-graphite-700">0{i + 1}</span>
+            </div>
+            <h3 class="mt-8 text-lg font-semibold text-white">{w.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-graphite-300">{w.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- РЕМОНТИ -->
+  <section id="remonti" class="py-24 sm:py-32">
+    <div class="container-x">
+      <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+        <div>
+          <p class="reveal eyebrow">Портфолио</p>
+          <h2 class="reveal h2 mt-5">Последни извършени ремонти</h2>
+        </div>
+        <a href="/remonti" class="reveal btn btn-ghost self-start sm:self-auto">Виж всички<Icon name="arrow-right" size={18} /></a>
+      </div>
+      <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {latest.map((r, i) => <div class="reveal" style={`--d:${i * 80}ms`}><RepairCard repair={r} /></div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- КОНТАКТИ -->
+  <section id="kontakti" class="border-t border-white/5 bg-graphite-950 py-24 sm:py-32">
+    <div class="container-x grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
+      <div>
+        <p class="reveal eyebrow">Контакти</p>
+        <h2 class="reveal h2 mt-5">Свържете се с нас</h2>
+        <p class="reveal lead mt-5">Денонощно на телефон, Viber и имейл. Мобилно обслужване в цяла България.</p>
+        <ul class="reveal mt-10 space-y-3" style="--d:100ms">
+          {[
+            { icon: 'phone', label: 'Телефон', value: COMPANY.phone, href: COMPANY.phoneHref },
+            { icon: 'message-circle', label: 'Viber', value: COMPANY.phone, href: COMPANY.viber },
+            { icon: 'mail', label: 'Имейл', value: COMPANY.email, href: `mailto:${COMPANY.email}` },
+            { icon: 'map-pin', label: 'Адрес', value: `${COMPANY.street}, ${COMPANY.city}`, href: `https://www.google.com/maps/search/?api=1&query=${COMPANY.lat},${COMPANY.lng}` },
+            { icon: 'facebook', label: 'Facebook', value: 'ХАВИ 24 във Facebook', href: COMPANY.facebook },
+          ].map((c) => (
+            <li>
+              <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel={c.href.startsWith('http') ? 'noopener' : undefined} class="group flex items-center gap-4 rounded-2xl border border-white/10 bg-graphite-900/60 p-4 transition hover:border-accent/50">
+                <span class="icon-box transition group-hover:bg-accent group-hover:text-ink"><Icon name={c.icon} size={20} /></span>
+                <span class="min-w-0"><span class="block text-xs text-graphite-500">{c.label}</span><span class="block truncate font-semibold text-white">{c.value}</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="reveal mt-6 flex items-center gap-3 text-sm text-graphite-300"><Icon name="clock" size={18} class="text-accent" />Работно време: 24/7, без почивни дни</p>
+      </div>
+      <div class="reveal min-h-[380px] overflow-hidden rounded-3xl border border-white/10" style="--d:120ms">
+        <iframe title="Карта — ХАВИ 24, ул. Васил Левски 242, Пловдив" src={`https://maps.google.com/maps?q=${COMPANY.lat},${COMPANY.lng}&z=15&hl=bg&output=embed`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="h-full min-h-[380px] w-full grayscale-[0.6] invert-[0.92] hue-rotate-180" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const f = document.getElementById('f-file') as HTMLInputElement | null;
+  const n = document.getElementById('f-file-name');
+  f?.addEventListener('change', () => { if (n && f.files?.[0]) n.textContent = f.files[0].name; });
+  const next = document.getElementById('form-next') as HTMLInputElement | null;
+  if (next) next.value = new URL('/blagodarim', location.origin).href;
+</script>

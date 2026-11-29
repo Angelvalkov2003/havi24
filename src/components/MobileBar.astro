@@ -1,0 +1,8 @@
+---
+import Icon from './Icon.astro';
+import { COMPANY } from '../config';
+---
+<div class="fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 gap-2 border-t border-white/10 bg-ink/90 p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-xl lg:hidden">
+  <a href={COMPANY.phoneHref} class="btn btn-primary !py-3"><Icon name="phone" size={18} />Обади се</a>
+  <a href={COMPANY.viber} class="btn btn-viber !py-3"><Icon name="message-circle" size={18} />Viber</a>
+</div>

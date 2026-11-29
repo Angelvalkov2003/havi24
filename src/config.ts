@@ -1,0 +1,26 @@
+// Сменете домейна тук — използва се за canonical, sitemap, OG и JSON-LD.
+export const SITE_URL = 'https://havi24.bg';
+
+export const COMPANY = {
+  name: 'ХАВИ 24 ООД',
+  short: 'ХАВИ 24',
+  phone: '+359 89 913 0633',
+  phoneHref: 'tel:+359899130633',
+  viber: 'viber://chat?number=%2B359899130633',
+  email: 'havi24ltd@gmail.com',
+  facebook: 'https://www.facebook.com/profile.php?id=61596785396367',
+  street: 'ул. „Васил Левски“ 242',
+  city: 'Пловдив',
+  postalCode: '4000',
+  lat: 42.18659,
+  lng: 24.73845,
+};
+
+export const NAV = [
+  { href: '/#za-nas', label: 'За нас' },
+  { href: '/#uslugi', label: 'Услуги' },
+  { href: '/#diagnostika', label: 'Диагностика' },
+  { href: '/#chasti', label: 'Части' },
+  { href: '/remonti', label: 'Ремонти' },
+  { href: '/#kontakti', label: 'Контакти' },
+];

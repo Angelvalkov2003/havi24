@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+interface Props { repair: { id: string; data: { title: string; date: Date; brand: string; model: string; cover: string } }; }
+const { repair } = Astro.props;
+const { title, date, brand, model, cover } = repair.data;
+const dateStr = date.toLocaleDateString('bg-BG', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<a href={`/remonti/${repair.id}`} data-brand={brand} class="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-graphite-900 transition duration-300 hover:-translate-y-1 hover:border-accent/50">
+  <div class="relative aspect-[4/3] overflow-hidden bg-graphite-800">
+    <img src={cover} alt={`${brand} ${model} — ${title}`} loading="lazy" decoding="async" width="800" height="600" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+    <span class="absolute left-4 top-4 rounded-full bg-ink/80 px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent backdrop-blur">{brand}</span>
+  </div>
+  <div class="flex flex-1 flex-col p-6">
+    <p class="flex items-center gap-2 text-xs text-graphite-500"><Icon name="calendar" size={14} /><time datetime={date.toISOString()}>{dateStr}</time> · {model}</p>
+    <h3 class="mt-3 font-display text-lg font-semibold leading-snug text-white">{title}</h3>
+    <span class="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-bold text-accent">Виж ремонта<Icon name="arrow-right" size={16} class="transition group-hover:translate-x-1" /></span>
+  </div>
+</a>

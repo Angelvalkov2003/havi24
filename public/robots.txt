@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /blagodarim
+
+Sitemap: https://havi24.bg/sitemap-index.xml

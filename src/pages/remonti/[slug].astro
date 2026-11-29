@@ -1,0 +1,101 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import { COMPANY, SITE_URL } from '../../config';
+
+export async function getStaticPaths() {
+  const repairs = await getCollection('remonti');
+  return repairs.map((r) => ({ params: { slug: r.id }, props: { repair: r } }));
+}
+const { repair } = Astro.props;
+const { title, date, brand, model, problem, service, cover, gallery, video } = repair.data;
+const { Content } = await render(repair);
+const dateStr = date.toLocaleDateString('bg-BG', { day: 'numeric', month: 'long', year: 'numeric' });
+
+function embed(url?: string | null) {
+  if (!url) return null;
+  const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/);
+  if (yt) return `https://www.youtube-nocookie.com/embed/${yt[1]}`;
+  if (/facebook\.com|fb\.watch/.test(url)) return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false`;
+  return null;
+}
+const videoSrc = embed(video);
+const images = gallery.length ? gallery : [cover];
+const desc = `${brand} ${model}: ${problem}`.slice(0, 155);
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  datePublished: date.toISOString(),
+  image: new URL(cover, SITE_URL).href,
+  author: { '@type': 'Organization', name: COMPANY.name },
+  publisher: { '@type': 'Organization', name: COMPANY.name },
+};
+---
+<Layout title={`${title} | ХАВИ 24`} description={desc} image={cover} jsonLd={ld}>
+  <article>
+    <header class="relative overflow-hidden pb-12 pt-36 sm:pt-44">
+      <div class="grid-bg absolute inset-0 opacity-60" aria-hidden="true"></div>
+      <div class="container-x relative">
+        <a href="/remonti" class="inline-flex items-center gap-2 text-sm font-semibold text-graphite-300 transition hover:text-accent"><Icon name="chevron-left" size={16} />Всички ремонти</a>
+        <div class="mt-8 flex flex-wrap gap-2 text-xs font-bold uppercase tracking-wider">
+          <span class="rounded-full bg-accent px-3 py-1 text-ink">{brand}</span>
+          <span class="rounded-full border border-white/15 px-3 py-1 text-graphite-100">{model}</span>
+          <span class="rounded-full border border-white/15 px-3 py-1 text-graphite-300"><time datetime={date.toISOString()}>{dateStr}</time></span>
+        </div>
+        <h1 class="mt-6 max-w-4xl text-3xl font-bold leading-[1.1] text-white sm:text-5xl">{title}</h1>
+      </div>
+    </header>
+
+    <div class="container-x pb-24 sm:pb-32">
+      <img src={cover} alt={`${brand} ${model} — ${title}`} width="1600" height="900" fetchpriority="high" class="aspect-[16/9] w-full rounded-3xl object-cover" />
+
+      <div class="mt-14 grid gap-6 lg:grid-cols-2">
+        <section class="card hover:!border-white/10">
+          <div class="flex items-center gap-4"><span class="icon-box"><Icon name="construction" /></span><h2 class="font-display text-xl font-semibold text-white">Проблем</h2></div>
+          <p class="mt-5 leading-relaxed text-graphite-300">{problem}</p>
+        </section>
+        <section class="card !border-accent/30 hover:!border-accent/50">
+          <div class="flex items-center gap-4"><span class="icon-box"><Icon name="wrench" /></span><h2 class="font-display text-xl font-semibold text-white">Извършена услуга</h2></div>
+          <p class="mt-5 leading-relaxed text-graphite-300">{service}</p>
+        </section>
+      </div>
+
+      <div class="mt-10 max-w-3xl space-y-4 text-lg leading-relaxed text-graphite-300 [&_a]:text-accent [&_strong]:text-white">
+        <Content />
+      </div>
+
+      {videoSrc && (
+        <section class="mt-16">
+          <h2 class="flex items-center gap-3 font-display text-2xl font-semibold text-white"><Icon name="play" class="text-accent" />Видео</h2>
+          <div class="mt-6 aspect-video overflow-hidden rounded-3xl border border-white/10 bg-graphite-900">
+            <iframe src={videoSrc} title={`Видео: ${title}`} loading="lazy" class="h-full w-full" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          </div>
+        </section>
+      )}
+
+      <section class="mt-16">
+        <h2 class="font-display text-2xl font-semibold text-white">Галерия</h2>
+        <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {images.map((src, i) => (
+            <a href={src} target="_blank" rel="noopener" class="group block overflow-hidden rounded-2xl border border-white/10">
+              <img src={src} alt={`${brand} ${model} — снимка ${i + 1}`} loading="lazy" decoding="async" width="800" height="600" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <aside class="mt-20 flex flex-col items-start justify-between gap-6 rounded-3xl border border-white/10 bg-graphite-900 p-8 sm:flex-row sm:items-center sm:p-10">
+        <div>
+          <h2 class="font-display text-2xl font-semibold text-white">Имате подобен проблем?</h2>
+          <p class="mt-2 text-graphite-300">Обадете се — мобилният ни сервиз работи 24/7 в цяла България.</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href={COMPANY.phoneHref} class="btn btn-primary"><Icon name="phone" size={18} />Обади се</a>
+          <a href={COMPANY.viber} class="btn btn-viber"><Icon name="message-circle" size={18} />Viber</a>
+        </div>
+      </aside>
+    </div>
+  </article>
+</Layout>
