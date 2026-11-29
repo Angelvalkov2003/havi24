@@ -38,7 +38,7 @@ const ld = {
     <header class="relative overflow-hidden pb-12 pt-36 sm:pt-44">
       <div class="grid-bg absolute inset-0 opacity-60" aria-hidden="true"></div>
       <div class="container-x relative">
-        <a href="/remonti" class="inline-flex items-center gap-2 text-sm font-semibold text-graphite-300 transition hover:text-accent"><Icon name="chevron-left" size={16} />Всички ремонти</a>
+        <a href="/#remonti" class="inline-flex items-center gap-2 text-sm font-semibold text-graphite-300 transition hover:text-accent"><Icon name="chevron-left" size={16} />Към ремонтите</a>
         <div class="mt-8 flex flex-wrap gap-2 text-xs font-bold uppercase tracking-wider">
           <span class="rounded-full bg-accent px-3 py-1 text-ink">{brand}</span>
           <span class="rounded-full border border-white/15 px-3 py-1 text-graphite-100">{model}</span>
@@ -79,7 +79,7 @@ const ld = {
         <h2 class="font-display text-2xl font-semibold text-white">Галерия</h2>
         <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {images.map((src, i) => (
-            <a href={src} target="_blank" rel="noopener" class="group block overflow-hidden rounded-2xl border border-white/10">
+            <a href={src} data-lightbox={i} class="group block overflow-hidden rounded-2xl border border-white/10">
               <img src={src} alt={`${brand} ${model} — снимка ${i + 1}`} loading="lazy" decoding="async" width="800" height="600" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
             </a>
           ))}
@@ -98,4 +98,42 @@ const ld = {
       </aside>
     </div>
   </article>
+
+  <dialog id="lightbox" aria-label="Преглед на снимка" class="m-0 h-full max-h-none w-full max-w-none bg-black/95 p-0 backdrop:bg-black/90">
+    <div class="relative flex h-full w-full items-center justify-center p-4 pt-20 pb-24">
+      <img id="lb-img" src="" alt="" class="max-h-full max-w-full rounded-xl object-contain" />
+      <button type="button" id="lb-close" aria-label="Затвори" class="absolute right-4 top-4 grid h-12 w-12 place-items-center rounded-full bg-accent text-ink shadow-lg transition hover:bg-white"><Icon name="x" size={26} /></button>
+      {images.length > 1 && (
+        <Fragment>
+          <button type="button" id="lb-prev" aria-label="Предишна снимка" class="absolute bottom-6 left-1/2 grid h-12 w-12 -translate-x-[calc(100%+0.5rem)] place-items-center rounded-full border border-white/20 bg-ink/80 text-white hover:border-accent hover:text-accent sm:bottom-auto sm:left-4 sm:top-1/2 sm:-translate-x-0 sm:-translate-y-1/2"><Icon name="chevron-left" size={24} /></button>
+          <button type="button" id="lb-next" aria-label="Следваща снимка" class="absolute bottom-6 left-1/2 grid h-12 w-12 translate-x-2 place-items-center rounded-full border border-white/20 bg-ink/80 text-white hover:border-accent hover:text-accent sm:bottom-auto sm:left-auto sm:right-4 sm:top-1/2 sm:translate-x-0 sm:-translate-y-1/2"><Icon name="chevron-left" size={24} class="rotate-180" /></button>
+        </Fragment>
+      )}
+      <p id="lb-count" class="absolute left-4 top-7 text-sm font-semibold text-graphite-300"></p>
+    </div>
+  </dialog>
 </Layout>
+
+<script>
+  const dlg = document.getElementById('lightbox') as HTMLDialogElement;
+  const img = document.getElementById('lb-img') as HTMLImageElement;
+  const count = document.getElementById('lb-count')!;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-lightbox]')];
+  let cur = 0;
+  const show = (i: number) => {
+    cur = (i + links.length) % links.length;
+    img.src = links[cur].href;
+    img.alt = links[cur].querySelector('img')?.alt ?? '';
+    count.textContent = links.length > 1 ? `${cur + 1} / ${links.length}` : '';
+  };
+  links.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); show(i); dlg.showModal(); document.body.style.overflow = 'hidden'; }));
+  dlg.addEventListener('close', () => { document.body.style.overflow = ''; img.src = ''; });
+  document.getElementById('lb-close')!.addEventListener('click', () => dlg.close());
+  document.getElementById('lb-prev')?.addEventListener('click', () => show(cur - 1));
+  document.getElementById('lb-next')?.addEventListener('click', () => show(cur + 1));
+  dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target === dlg.firstElementChild) dlg.close(); });
+  dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+  let x0 = 0;
+  dlg.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+  dlg.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); });
+</script>

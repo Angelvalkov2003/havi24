@@ -21,6 +21,6 @@ export const NAV = [
   { href: '/#uslugi', label: 'Услуги' },
   { href: '/#diagnostika', label: 'Диагностика' },
   { href: '/#chasti', label: 'Части' },
-  { href: '/remonti', label: 'Ремонти' },
+  { href: '/#remonti', label: 'Ремонти' },
   { href: '/#kontakti', label: 'Контакти' },
 ];
