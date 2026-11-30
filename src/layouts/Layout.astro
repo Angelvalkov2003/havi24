@@ -23,12 +23,13 @@ const business = {
   '@type': 'AutoRepair',
   '@id': `${SITE_URL}/#business`,
   name: COMPANY.name,
+  alternateName: COMPANY.nameLatin,
   url: SITE_URL,
   image: `${SITE_URL}/og-image.jpg`,
   logo: `${SITE_URL}/icon-512.png`,
-  telephone: '+359899130633',
+  telephone: ['+359899130633', '+359895033777'],
   email: COMPANY.email,
-  description: 'Мобилен сервиз 24/7 за строителна, селскостопанска, пътностроителна и тежкотоварна техника. Компютърна диагностика, ремонт и резервни части.',
+  description: 'Сервиз и мобилен сервиз за строителна, селскостопанска, пътностроителна и тежкотоварна техника. Компютърна диагностика, софтуерна оптимизация, ремонт и резервни части.',
   address: {
     '@type': 'PostalAddress',
     streetAddress: COMPANY.street,
@@ -40,11 +41,11 @@ const business = {
   areaServed: { '@type': 'Country', name: 'България' },
   openingHoursSpecification: [{
     '@type': 'OpeningHoursSpecification',
-    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-    opens: '00:00',
-    closes: '23:59',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: '08:00',
+    closes: '18:00',
   }],
-  sameAs: [COMPANY.facebook],
+  sameAs: [COMPANY.facebook, COMPANY.tiktok],
 };
 const ld = [business, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
 ---

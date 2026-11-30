@@ -3,7 +3,8 @@ interface Props { name: string; class?: string; size?: number; }
 const { name, class: cls = '', size = 24 } = Astro.props;
 const icons = import.meta.glob<string>('/node_modules/lucide-static/icons/*.svg', { query: '?raw', import: 'default' });
 const facebook = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.33-.04-1.57-.14-2.88-.14C11.9 2 10 3.66 10 6.7v2.8H7v4h3V22h4z"/></svg>';
-let svg = name === 'facebook' ? facebook : await icons[`/node_modules/lucide-static/icons/${name}.svg`]?.();
+const tiktok = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.6 2.6 0 0 1-2.6-2.6c0-1.72 1.66-3.01 3.37-2.48V9.66C7.18 9.2 4.2 11.86 4.2 15.3a5.66 5.66 0 0 0 5.66 5.7c3.13 0 5.66-2.53 5.66-5.66V9.01a7.33 7.33 0 0 0 4.28 1.37V7.3s-1.88.09-3.2-1.48"/></svg>';
+let svg = name === 'facebook' ? facebook : name === 'tiktok' ? tiktok : await icons[`/node_modules/lucide-static/icons/${name}.svg`]?.();
 if (!svg) throw new Error(`Unknown icon: ${name}`);
 svg = svg
   .replace(/<!--.*?-->/s, '')

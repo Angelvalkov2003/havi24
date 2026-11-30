@@ -6,22 +6,22 @@ import { NAV, COMPANY } from '../config';
   <div class="container-x flex h-18 items-center justify-between gap-6 py-3">
     <a href="/" class="flex items-center gap-3" aria-label="ХАВИ 24 — начало">
       <img src="/logo.png" alt="ХАВИ 24 ООД лого" width="539" height="463" class="h-11 w-auto brightness-0 invert" />
-      <span class="hidden font-display text-sm font-semibold leading-tight tracking-wide text-white sm:block">ХАВИ 24<br /><span class="text-[10px] font-normal uppercase tracking-[0.2em] text-graphite-300">Сервиз 24/7</span></span>
+      <span class="block whitespace-nowrap font-display text-sm font-semibold leading-tight tracking-wide text-white">ХАВИ 24<br /><span class="text-[10px] font-normal uppercase tracking-[0.2em] text-graphite-300">{COMPANY.nameLatin}</span></span>
     </a>
-    <nav aria-label="Основно меню" class="hidden lg:block">
-      <ul class="flex items-center gap-8 text-sm font-semibold text-graphite-100">
+    <nav aria-label="Основно меню" class="hidden xl:block">
+      <ul class="flex items-center gap-7 text-sm font-semibold text-graphite-100">
         {NAV.map((n) => <li><a href={n.href} class="relative py-2 transition hover:text-accent after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition hover:after:scale-x-100">{n.label}</a></li>)}
       </ul>
     </nav>
     <div class="flex items-center gap-3">
-      <a href={COMPANY.phoneHref} class="btn btn-primary hidden !py-2.5 sm:inline-flex"><Icon name="phone" size={16} />{COMPANY.phone}</a>
-      <button id="menu-btn" type="button" class="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-white lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Отвори менюто">
+      <a href={COMPANY.phoneHref} class="btn btn-primary hidden whitespace-nowrap !py-2.5 sm:inline-flex"><Icon name="phone" size={16} />{COMPANY.phone}</a>
+      <button id="menu-btn" type="button" class="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-white xl:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Отвори менюто">
         <span class="menu-open"><Icon name="menu" size={20} /></span>
         <span class="menu-close hidden"><Icon name="x" size={20} /></span>
       </button>
     </div>
   </div>
-  <div id="mobile-menu" class="hidden border-t border-white/10 bg-ink/95 backdrop-blur-xl lg:hidden">
+  <div id="mobile-menu" class="hidden border-t border-white/10 bg-ink/95 backdrop-blur-xl xl:hidden">
     <nav aria-label="Мобилно меню" class="container-x py-6">
       <ul class="space-y-1">
         {NAV.map((n) => <li><a href={n.href} class="flex items-center justify-between rounded-xl px-3 py-3 font-display text-lg text-white hover:bg-white/5 hover:text-accent">{n.label}<Icon name="arrow-up-right" size={18} class="text-graphite-500" /></a></li>)}

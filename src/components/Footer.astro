@@ -8,8 +8,9 @@ const year = new Date().getFullYear();
   <div class="container-x grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
     <div>
       <img src="/logo.png" alt="ХАВИ 24 ООД лого" width="539" height="463" loading="lazy" class="h-14 w-auto brightness-0 invert" />
-      <p class="mt-6 max-w-sm text-sm leading-relaxed text-graphite-300">Сервиз за строителна, селскостопанска, пътностроителна и тежкотоварна техника. База в Пловдив, мобилно обслужване в цяла България — 24/7.</p>
+      <p class="mt-6 max-w-sm text-sm leading-relaxed text-graphite-300">Сервиз за строителна, селскостопанска, пътностроителна и тежкотоварна техника. База в Пловдив, мобилно обслужване в цяла България.</p>
       <a href={COMPANY.facebook} target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-white transition hover:border-accent hover:text-accent"><Icon name="facebook" size={16} />Facebook</a>
+      <a href={COMPANY.tiktok} target="_blank" rel="noopener" class="ml-2 mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-white transition hover:border-accent hover:text-accent"><Icon name="tiktok" size={16} />TikTok</a>
     </div>
     <div>
       <h3 class="font-display text-sm font-semibold uppercase tracking-widest text-white">Навигация</h3>
@@ -22,14 +23,15 @@ const year = new Date().getFullYear();
       <ul class="mt-5 space-y-4 text-sm text-graphite-300">
         <li class="flex gap-3"><Icon name="map-pin" size={18} class="mt-0.5 shrink-0 text-accent" />{COMPANY.street}, {COMPANY.city}</li>
         <li><a href={COMPANY.phoneHref} class="flex gap-3 transition hover:text-accent"><Icon name="phone" size={18} class="shrink-0 text-accent" />{COMPANY.phone}</a></li>
+        <li><a href={COMPANY.phone2Href} class="flex gap-3 transition hover:text-accent"><Icon name="phone" size={18} class="shrink-0 text-accent" />{COMPANY.phone2}</a></li>
         <li><a href={`mailto:${COMPANY.email}`} class="flex gap-3 transition hover:text-accent"><Icon name="mail" size={18} class="shrink-0 text-accent" />{COMPANY.email}</a></li>
-        <li class="flex gap-3"><Icon name="clock" size={18} class="shrink-0 text-accent" />24/7, цяла България</li>
+        <li class="flex gap-3"><Icon name="clock" size={18} class="shrink-0 text-accent" />{COMPANY.hours}</li>
       </ul>
     </div>
   </div>
   <div class="border-t border-white/5">
     <div class="container-x flex flex-col gap-2 py-6 text-xs text-graphite-500 sm:flex-row sm:justify-between">
-      <p>© {year} {COMPANY.name}. Всички права запазени.</p>
+      <p>© {year} {COMPANY.name} · {COMPANY.nameLatin}. Всички права запазени.</p>
       <p>Пловдив · Мобилен сервиз в цяла България</p>
     </div>
   </div>

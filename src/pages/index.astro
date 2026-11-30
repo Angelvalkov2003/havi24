@@ -26,7 +26,7 @@ const software = ['Jaltest', 'CAT ET', 'Cummins INSITE', 'MAN-cats', 'Xentry', '
 const brands = ['Caterpillar', 'Komatsu', 'JCB', 'Volvo CE', 'Hitachi', 'Liebherr', 'Case', 'New Holland', 'John Deere', 'CLAAS', 'Fendt', 'Massey Ferguson', 'Doosan', 'Hyundai', 'Bobcat', 'Hamm', 'Bomag', 'Wirtgen', 'Mercedes-Benz', 'MAN', 'Scania', 'DAF', 'Iveco', 'Cummins', 'Perkins', 'Deutz'];
 
 const why = [
-  { icon: 'clock', title: '24/7 на разположение', text: 'Аварията не чака работно време. Ние също.' },
+  { icon: 'cpu', title: 'Софтуерна оптимизация', text: 'Оптимизираме софтуера на машините за по-добра производителност и по-икономична работа.' },
   { icon: 'route', title: 'Цяла България', text: 'Мобилен сервиз, който идва при машината ви, където и да е тя.' },
   { icon: 'laptop', title: 'Професионална диагностика', text: 'Оригинален и мултимарков софтуер за точно откриване на повредата.' },
   { icon: 'timer', title: 'Минимален престой', text: 'Бърза реакция и ремонт на място — машината ви се връща в работа по-бързо.' },
@@ -42,8 +42,8 @@ const homeLd = {
 };
 ---
 <Layout
-  title="ХАВИ 24 — Сервиз за строителна и тежка техника в Пловдив | 24/7"
-  description="Мобилен сервиз 24/7 за строителна, селскостопанска, пътностроителна и тежкотоварна техника. Компютърна диагностика на багери, ремонт и резервни части. База Пловдив, цяла България."
+  title="ХАВИ 24 — Сервиз за пътностроителна и тежка техника в Пловдив"
+  description="Сервиз и мобилен сервиз за строителна, селскостопанска, пътностроителна и тежкотоварна техника. Компютърна диагностика на багери, софтуерна оптимизация, ремонт и резервни части. Пловдив и цяла България."
   jsonLd={homeLd}
 >
   <!-- HERO -->
@@ -54,20 +54,20 @@ const homeLd = {
     <div class="grid-bg absolute inset-0 -z-10 opacity-60" aria-hidden="true"></div>
     <div class="container-x">
       <div class="max-w-4xl">
-        <p class="reveal eyebrow">ХАВИ 24 ООД · Пловдив · Цяла България</p>
-        <h1 class="reveal mt-6 text-[2.5rem] font-bold leading-[1.02] text-white sm:text-6xl lg:text-7xl xl:text-8xl" style="--d:80ms">
-          Мобилен сервиз <span class="text-accent">24/7</span> за тежка техника
+        <p class="reveal eyebrow">ХАВИ 24 ООД · Пловдив · Мобилен сервиз в цяла България</p>
+        <h1 class="reveal mt-6 text-[2.05rem] font-bold leading-[1.05] hyphens-auto text-white sm:text-6xl lg:text-7xl xl:text-8xl" style="--d:80ms">
+          Сервиз за <span class="text-accent">пътно&shy;строителна</span> и тежка техника
         </h1>
-        <p class="reveal lead mt-6 max-w-2xl sm:text-xl" style="--d:160ms">Диагностика, ремонт и резервни части за строителна, селскостопанска, пътностроителна и тежкотоварна техника — на място, където е машината ви.</p>
+        <p class="reveal lead mt-6 max-w-2xl sm:text-xl" style="--d:160ms">Диагностика, софтуерна оптимизация, ремонт и резервни части за пътностроителна, строителна, селскостопанска и тежкотоварна техника — в сервиза в Пловдив или на място с мобилния ни сервиз.</p>
         <div class="reveal mt-10 flex flex-col gap-3 sm:flex-row" style="--d:240ms">
           <a href={COMPANY.phoneHref} class="btn btn-primary !px-8 !py-4 text-base"><Icon name="phone" size={20} />Обади се</a>
           <a href={COMPANY.viber} class="btn btn-viber !px-8 !py-4 text-base"><Icon name="message-circle" size={20} />Пиши във Viber</a>
         </div>
       </div>
       <dl class="reveal mt-16 grid max-w-3xl grid-cols-3 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10" style="--d:320ms">
-        <div class="bg-ink/70 p-4 backdrop-blur sm:p-6"><dt class="text-xs text-graphite-300 sm:text-sm">Разположение</dt><dd class="mt-1 font-display text-xl font-semibold text-white sm:text-3xl">24/7</dd></div>
-        <div class="bg-ink/70 p-4 backdrop-blur sm:p-6"><dt class="text-xs text-graphite-300 sm:text-sm">Покритие</dt><dd class="mt-1 font-display text-xl font-semibold text-white sm:text-3xl">Цяла БГ</dd></div>
-        <div class="bg-ink/70 p-4 backdrop-blur sm:p-6"><dt class="text-xs text-graphite-300 sm:text-sm">Диагностика</dt><dd class="mt-1 font-display text-xl font-semibold text-white sm:text-3xl">6+ системи</dd></div>
+        <div class="bg-ink/70 p-4 backdrop-blur sm:p-6"><dt class="text-xs text-graphite-300 sm:text-sm">Мобилен сервиз</dt><dd class="mt-1 font-display text-base font-semibold text-white sm:text-3xl">На място</dd></div>
+        <div class="bg-ink/70 p-4 backdrop-blur sm:p-6"><dt class="text-xs text-graphite-300 sm:text-sm">Покритие</dt><dd class="mt-1 font-display text-base font-semibold text-white sm:text-3xl">Цяла БГ</dd></div>
+        <div class="bg-ink/70 p-4 backdrop-blur sm:p-6"><dt class="text-xs text-graphite-300 sm:text-sm">Диагностика</dt><dd class="mt-1 font-display text-base font-semibold text-white sm:text-3xl">6+ системи</dd></div>
       </dl>
     </div>
   </section>
@@ -78,7 +78,7 @@ const homeLd = {
       <div class="reveal relative">
         <Image src={zaNas} alt="Техник на ХАВИ 24 при работа по строителна машина" width={1100} widths={[480, 800, 1100]} sizes="(min-width: 1024px) 45vw, 100vw" class="aspect-[4/5] w-full rounded-3xl object-cover" />
         <div class="absolute -bottom-6 -right-2 rounded-2xl border border-white/10 bg-graphite-900 p-5 shadow-2xl sm:-right-6 sm:p-6">
-          <p class="font-display text-3xl font-bold text-accent">24/7</p>
+          <p class="font-display text-3xl font-bold text-accent">Цяла БГ</p>
           <p class="mt-1 text-sm text-graphite-300">мобилно обслужване</p>
         </div>
       </div>
@@ -126,7 +126,7 @@ const homeLd = {
     <div class="container-x grid items-center gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
       <div>
         <p class="reveal eyebrow">Компютърна диагностика</p>
-        <h2 class="reveal h2 mt-5">Точна диагноза, преди да се хванем за ключа.</h2>
+        <h2 class="reveal h2 mt-5">Точна диагностика, преди да се хванем за ключа.</h2>
         <p class="reveal lead mt-6" style="--d:100ms">Използваме оригинален и професионален мултимарков диагностичен софтуер за двигатели, трансмисии, хидравлика и електронни системи. Четем и изчистваме кодове за грешки, следим параметри в реално време и извършваме калибровки и настройки.</p>
         <ul class="reveal mt-8 space-y-3 text-graphite-100" style="--d:160ms">
           {['Компютърна диагностика на багери, товарачи, трактори и камиони', 'Анализ на грешки и параметри в реално време', 'Калибровки, тестове и настройки на системите'].map((t) => (
@@ -158,16 +158,34 @@ const homeLd = {
     <div class="container-x">
       <div class="reveal relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-graphite-800 to-graphite-950 p-8 sm:p-14">
         <div class="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent/15 blur-3xl" aria-hidden="true"></div>
-        <div class="relative grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+        <div class="relative grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-end">
           <div>
             <p class="eyebrow">Софтуерни решения и оптимизация</p>
-            <h2 class="h2 mt-5">Повече ефективност от всяка машина</h2>
-            <p class="lead mt-6">Предлагаме софтуерни решения и оптимизация на управляващите системи на техниката — за по-добра работа, по-ниски експлоатационни разходи и по-малко непланирани спирания.</p>
+            <h2 class="h2 mt-5">Софтуерна оптимизация на машините</h2>
+            <p class="lead mt-6">Една от основните ни специалности. Оптимизираме софтуера на управляващите модули на строителна, пътностроителна, селскостопанска и тежкотоварна техника — за по-добра работа, по-ниски експлоатационни разходи и по-малко непланирани спирания.</p>
           </div>
           <div class="flex gap-4 rounded-2xl border border-accent/30 bg-accent/5 p-6">
             <Icon name="shield-check" size={28} class="shrink-0 text-accent" />
             <p class="text-sm leading-relaxed text-graphite-100">Всички софтуерни решения и промени се извършват при спазване на действащите законови изисквания.</p>
           </div>
+        </div>
+        <ul class="relative mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { icon: 'gauge', title: 'По-добра производителност', text: 'Настройки, с които машината работи по-ефективно при реалното натоварване.' },
+            { icon: 'zap', title: 'По-икономична работа', text: 'Оптимизация, насочена към по-разумен разход на гориво и по-ниски разходи.' },
+            { icon: 'cpu', title: 'Актуализации на софтуера', text: 'Обновяване и програмиране на управляващите модули с професионално оборудване.' },
+            { icon: 'settings', title: 'Настройки според работата', text: 'Решения, съобразени с типа машина и начина, по който се използва.' },
+          ].map((f) => (
+            <li class="rounded-2xl border border-white/10 bg-ink/40 p-6 transition hover:border-accent/50">
+              <span class="icon-box"><Icon name={f.icon} size={22} /></span>
+              <h3 class="mt-5 font-display text-base font-semibold text-white">{f.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-graphite-300">{f.text}</p>
+            </li>
+          ))}
+        </ul>
+        <div class="relative mt-10 flex flex-col gap-3 sm:flex-row">
+          <a href={COMPANY.phoneHref} class="btn btn-primary"><Icon name="phone" size={18} />Попитайте за оптимизация</a>
+          <a href={COMPANY.viber} class="btn btn-viber"><Icon name="message-circle" size={18} />Viber</a>
         </div>
       </div>
     </div>
@@ -184,6 +202,10 @@ const homeLd = {
           <a href={COMPANY.phoneHref} class="flex items-center gap-4 rounded-2xl border border-white/10 p-5 transition hover:border-accent/50">
             <span class="icon-box"><Icon name="phone" size={20} /></span>
             <span><span class="block text-xs text-graphite-500">Или се обадете</span><span class="font-display text-lg font-semibold text-white">{COMPANY.phone}</span></span>
+          </a>
+          <a href={COMPANY.phone2Href} class="flex items-center gap-4 rounded-2xl border border-white/10 p-5 transition hover:border-accent/50">
+            <span class="icon-box"><Icon name="phone" size={20} /></span>
+            <span><span class="block text-xs text-graphite-500">Втори телефон</span><span class="font-display text-lg font-semibold text-white">{COMPANY.phone2}</span></span>
           </a>
         </div>
       </div>
@@ -220,9 +242,9 @@ const homeLd = {
     <div class="absolute inset-0 -z-10 bg-ink/80" aria-hidden="true"></div>
     <div class="container-x">
       <div class="max-w-3xl">
-        <p class="reveal eyebrow">Мобилен сервиз 24/7</p>
-        <h2 class="reveal h2 mt-5 !text-4xl sm:!text-5xl lg:!text-6xl">Идваме при машината. Денем и нощем.</h2>
-        <p class="reveal lead mt-6" style="--d:100ms">Нашите мобилни екипи са оборудвани с инструменти и диагностика за работа на място — на строителния обект, в полето или на пътя. Обслужваме клиенти в цяла България, 24 часа в денонощието, 7 дни в седмицата.</p>
+        <p class="reveal eyebrow">Мобилен сервиз</p>
+        <h2 class="reveal h2 mt-5 !text-4xl sm:!text-5xl lg:!text-6xl">Идваме при машината.</h2>
+        <p class="reveal lead mt-6" style="--d:100ms">Нашите мобилни екипи са оборудвани с инструменти и диагностика за работа на място — на строителния обект, в полето или на пътя. Обслужваме клиенти в цяла България.</p>
         <div class="reveal mt-10 flex flex-col gap-3 sm:flex-row" style="--d:160ms">
           <a href={COMPANY.phoneHref} class="btn btn-primary !px-8 !py-4"><Icon name="phone" size={20} />Повикай сервиз</a>
           <a href={COMPANY.viber} class="btn btn-ghost !px-8 !py-4"><Icon name="message-circle" size={20} />Viber</a>
@@ -290,14 +312,16 @@ const homeLd = {
       <div>
         <p class="reveal eyebrow">Контакти</p>
         <h2 class="reveal h2 mt-5">Свържете се с нас</h2>
-        <p class="reveal lead mt-5">Денонощно на телефон, Viber и имейл. Мобилно обслужване в цяла България.</p>
+        <p class="reveal lead mt-5">По телефон, Viber и имейл. Мобилно обслужване в цяла България.</p>
         <ul class="reveal mt-10 space-y-3" style="--d:100ms">
           {[
             { icon: 'phone', label: 'Телефон', value: COMPANY.phone, href: COMPANY.phoneHref },
+            { icon: 'phone', label: 'Телефон 2', value: COMPANY.phone2, href: COMPANY.phone2Href },
             { icon: 'message-circle', label: 'Viber', value: COMPANY.phone, href: COMPANY.viber },
             { icon: 'mail', label: 'Имейл', value: COMPANY.email, href: `mailto:${COMPANY.email}` },
             { icon: 'map-pin', label: 'Адрес', value: `${COMPANY.street}, ${COMPANY.city}`, href: `https://www.google.com/maps/search/?api=1&query=${COMPANY.lat},${COMPANY.lng}` },
             { icon: 'facebook', label: 'Facebook', value: 'ХАВИ 24 във Facebook', href: COMPANY.facebook },
+            { icon: 'tiktok', label: 'TikTok', value: '@havi24ltd', href: COMPANY.tiktok },
           ].map((c) => (
             <li>
               <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel={c.href.startsWith('http') ? 'noopener' : undefined} class="group flex items-center gap-4 rounded-2xl border border-white/10 bg-graphite-900/60 p-4 transition hover:border-accent/50">
@@ -307,7 +331,7 @@ const homeLd = {
             </li>
           ))}
         </ul>
-        <p class="reveal mt-6 flex items-center gap-3 text-sm text-graphite-300"><Icon name="clock" size={18} class="text-accent" />Работно време: 24/7, без почивни дни</p>
+        <p class="reveal mt-6 flex items-center gap-3 text-sm text-graphite-300"><Icon name="clock" size={18} class="text-accent" />Работно време: {COMPANY.hours}</p>
       </div>
       <div class="reveal min-h-[380px] overflow-hidden rounded-3xl border border-white/10" style="--d:120ms">
         <iframe title="Карта — ХАВИ 24, ул. Васил Левски 242, Пловдив" src={`https://maps.google.com/maps?q=${COMPANY.lat},${COMPANY.lng}&z=15&hl=bg&output=embed`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="h-full min-h-[380px] w-full grayscale-[0.6] invert-[0.92] hue-rotate-180" allowfullscreen></iframe>
