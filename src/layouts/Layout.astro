@@ -5,7 +5,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileBar from '../components/MobileBar.astro';
-import { SITE_URL, COMPANY } from '../config';
+import { SITE_URL, COMPANY, GOOGLE_SITE_VERIFICATION } from '../config';
 
 interface Props {
   title: string;
@@ -23,13 +23,33 @@ const business = {
   '@type': 'AutoRepair',
   '@id': `${SITE_URL}/#business`,
   name: COMPANY.name,
-  alternateName: COMPANY.nameLatin,
+  alternateName: [COMPANY.nameLatin, 'Havi 24 ltd', 'Havi 24', 'ХАВИ 24'],
   url: SITE_URL,
   image: `${SITE_URL}/og-image.jpg`,
   logo: `${SITE_URL}/icon-512.png`,
   telephone: ['+359899130633', '+359895033777'],
   email: COMPANY.email,
-  description: 'Сервиз и мобилен сервиз за строителна, селскостопанска, пътностроителна и тежкотоварна техника. Компютърна диагностика, софтуерна оптимизация, ремонт и резервни части.',
+  description: 'ХАВИ 24 ООД (Havi 24 LTD) е мобилен сервиз за багери, индустриални машини и пътностроителна техника. Сервиз и ремонт на багери, софтуерен сервиз, диагностика и резервни части в Пловдив и цяла България.',
+  knowsAbout: [
+    'мобилен сервиз',
+    'сервиз багери',
+    'ремонт багери',
+    'софтуерен сервиз',
+    'индустриални машини',
+    'пътностроителна техника',
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Услуги на ХАВИ 24 ООД',
+    itemListElement: [
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Мобилен сервиз', description: 'Мобилен сервиз за багери и пътностроителна техника на обекта, в цяла България.', areaServed: 'България', provider: { '@id': `${SITE_URL}/#business` } } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Сервиз багери', description: 'Сервиз на верижни и колесни багери — хидравлика, двигател, електроника и ходова част.', areaServed: 'България', provider: { '@id': `${SITE_URL}/#business` } } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Ремонт багери', description: 'Ремонт на багери Caterpillar, Komatsu, JCB, Volvo, Hitachi, Liebherr и други марки.', areaServed: 'България', provider: { '@id': `${SITE_URL}/#business` } } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Софтуерен сервиз', description: 'Компютърна диагностика, калибровки и софтуерна оптимизация при спазване на закона.', areaServed: 'България', provider: { '@id': `${SITE_URL}/#business` } } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Индустриални машини', description: 'Сервиз и ремонт на индустриални и строителни машини.', areaServed: 'България', provider: { '@id': `${SITE_URL}/#business` } } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Пътностроителна техника', description: 'Ремонт и диагностика на валяци, фрези, асфалтополагащи и друга пътностроителна техника.', areaServed: 'България', provider: { '@id': `${SITE_URL}/#business` } } },
+    ],
+  },
   address: {
     '@type': 'PostalAddress',
     streetAddress: COMPANY.street,
@@ -56,8 +76,15 @@ const ld = [business, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) :
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={`${COMPANY.name} (${COMPANY.nameLatin})`} />
+    <meta name="keywords" content="мобилен сервиз, сервиз багери, ремонт багери, софтуерен сервиз, индустриални машини, пътностроителна техника, Havi 24 LTD, ХАВИ 24 ООД, Пловдив" />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="alternate" hreflang="bg" href={canonical} />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Кратко описание за езикови модели" />
+    {noindex
+      ? <meta name="robots" content="noindex, follow" />
+      : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
+    {GOOGLE_SITE_VERIFICATION && <meta name="google-site-verification" content={GOOGLE_SITE_VERIFICATION} />}
     <meta name="theme-color" content="#0b0c0e" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

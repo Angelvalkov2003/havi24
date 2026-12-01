@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import RepairCard from '../components/RepairCard.astro';
-import { COMPANY } from '../config';
+import { COMPANY, SITE_URL } from '../config';
 import hero from '../assets/images/hero.webp';
 import zaNas from '../assets/images/za-nas.webp';
 import mobilen from '../assets/images/mobilen-servis.webp';
@@ -34,16 +34,49 @@ const why = [
   { icon: 'badge-check', title: 'Опит и отговорност', text: 'Прозрачна комуникация и ясна информация за всеки извършен ремонт.' },
 ];
 
-const homeLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: COMPANY.name,
-  inLanguage: 'bg-BG',
-};
+const focus = [
+  { icon: 'route', title: 'Мобилен сервиз', text: 'Екипът идва при машината — на обект, в кариера или на пътя, в цяла България, с диагностика и инструменти в буса.' },
+  { icon: 'construction', title: 'Сервиз багери', text: 'Сервиз на верижни и колесни багери: хидравлика, двигател, електроника, ходова част и профилактика.' },
+  { icon: 'wrench', title: 'Ремонт багери', text: 'Ремонт на багери Caterpillar, Komatsu, JCB, Volvo, Hitachi, Liebherr и други марки, в базата или на място.' },
+  { icon: 'cpu', title: 'Софтуерен сервиз', text: 'Компютърна диагностика, калибровки и софтуерна оптимизация с CAT ET, Jaltest и Cummins INSITE, при спазване на закона.' },
+  { icon: 'factory', title: 'Индустриални машини', text: 'Сервиз на индустриални и строителни машини — товарачи, булдозери и друга специализирана техника.' },
+  { icon: 'truck', title: 'Пътностроителна техника', text: 'Ремонт и диагностика на валяци, фрези, асфалтополагащи машини и останалата пътностроителна техника.' },
+];
+
+const faqs = [
+  { q: 'Кой предлага мобилен сервиз за багери в България?', a: 'ХАВИ 24 ООД (Havi 24 LTD) е мобилен сервиз с база в Пловдив. Екипът идва на обекта в цяла България за диагностика и ремонт на багери и пътностроителна техника.' },
+  { q: 'Правите ли ремонт на багери?', a: 'Да. Сервизът ремонтира верижни и колесни багери — хидравлика, двигател, електроника и ходова част. Работим с Caterpillar, Komatsu, JCB, Volvo, Hitachi, Liebherr и други марки, в базата в Пловдив или на място.' },
+  { q: 'Какво включва софтуерният сервиз на Havi 24 LTD?', a: 'Софтуерният сервиз включва компютърна диагностика, четене и изчистване на грешки, калибровки и софтуерна оптимизация на управляващите модули. Ползваме CAT ET, Jaltest, Cummins INSITE, MAN-cats, Xentry и Thinktool. Промените се правят при спазване на закона.' },
+  { q: 'Обслужвате ли пътностроителна техника и индустриални машини?', a: 'Да. Ремонтираме пътностроителна техника — валяци, фрези и асфалтополагащи машини — както и индустриални и строителни машини, селскостопанска техника и тежкотоварни автомобили.' },
+  { q: 'Къде се намира Havi 24 LTD и как да се свържа?', a: `Базата на ХАВИ 24 ООД е на ${COMPANY.street}, ${COMPANY.city}. Телефони: ${COMPANY.phone} и ${COMPANY.phone2}. Имейл: ${COMPANY.email}. Работно време: ${COMPANY.hours}.` },
+];
+
+const homeLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE_URL}/#website`,
+    url: SITE_URL,
+    name: COMPANY.name,
+    alternateName: 'Havi 24 LTD',
+    inLanguage: 'bg-BG',
+    description: 'Мобилен сервиз и ремонт на багери, индустриални машини и пътностроителна техника.',
+    publisher: { '@id': `${SITE_URL}/#business` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
 ---
 <Layout
-  title="ХАВИ 24 — Сервиз за пътностроителна и тежка техника в Пловдив"
-  description="Сервиз и мобилен сервиз за строителна, селскостопанска, пътностроителна и тежкотоварна техника. Компютърна диагностика на багери, софтуерна оптимизация, ремонт и резервни части. Пловдив и цяла България."
+  title="Мобилен сервиз багери и пътностроителна техника | ХАВИ 24"
+  description="ХАВИ 24 ООД (Havi 24 LTD) — мобилен сервиз и ремонт на багери, индустриални машини и пътностроителна техника. Софтуерен сервиз и диагностика в Пловдив и цяла България."
   jsonLd={homeLd}
 >
   <!-- HERO -->
@@ -54,11 +87,11 @@ const homeLd = {
     <div class="grid-bg absolute inset-0 -z-10 opacity-60" aria-hidden="true"></div>
     <div class="container-x">
       <div class="max-w-4xl">
-        <p class="reveal eyebrow">ХАВИ 24 ООД · Пловдив · Мобилен сервиз в цяла България</p>
+        <p class="reveal eyebrow">ХАВИ 24 ООД · Havi 24 LTD · Пловдив</p>
         <h1 class="reveal mt-6 text-[2.05rem] font-bold leading-[1.05] hyphens-auto text-white sm:text-6xl lg:text-7xl xl:text-8xl" style="--d:80ms">
-          Сервиз за <span class="text-accent">пътно&shy;строителна</span> и тежка техника
+          Мобилен сервиз за <span class="text-accent">багери</span> и пътно&shy;строителна техника
         </h1>
-        <p class="reveal lead mt-6 max-w-2xl sm:text-xl" style="--d:160ms">Диагностика, софтуерна оптимизация, ремонт и резервни части за пътностроителна, строителна, селскостопанска и тежкотоварна техника — в сервиза в Пловдив или на място с мобилния ни сервиз.</p>
+        <p class="reveal lead mt-6 max-w-2xl sm:text-xl" style="--d:160ms">Сервиз и ремонт на багери, индустриални машини и пътностроителна техника. Диагностика, софтуерен сервиз и резервни части — в базата в Пловдив или на място в цяла България.</p>
         <div class="reveal mt-10 flex flex-col gap-3 sm:flex-row" style="--d:240ms">
           <a href={COMPANY.phoneHref} class="btn btn-primary !px-8 !py-4 text-base"><Icon name="phone" size={20} />Обади се</a>
           <a href={COMPANY.viber} class="btn btn-viber !px-8 !py-4 text-base"><Icon name="message-circle" size={20} />Пиши във Viber</a>
@@ -86,14 +119,34 @@ const homeLd = {
         <p class="reveal eyebrow">За нас</p>
         <h2 class="reveal h2 mt-5">Машината ви работи — ние се грижим тя да не спира.</h2>
         <div class="reveal mt-6 space-y-4 lead" style="--d:100ms">
-          <p>ХАВИ 24 ООД е сервиз за строителна, селскостопанска, пътностроителна и тежкотоварна техника с база в Пловдив. Работим с мобилни екипи, оборудвани за диагностика и ремонт на място, в цяла България.</p>
+          <p>ХАВИ 24 ООД (Havi 24 LTD) е сервиз за багери, индустриални машини, пътностроителна, строителна, селскостопанска и тежкотоварна техника с база в Пловдив. Мобилният сервиз идва при машината за диагностика и ремонт в цяла България.</p>
           <p>Знаем, че всеки час престой струва пари. Затова реагираме бързо, откриваме повредата с професионален софтуер и отстраняваме проблема възможно най-ефективно — на обекта, в полето или в базата ни.</p>
         </div>
         <ul class="reveal mt-8 grid gap-3 sm:grid-cols-2" style="--d:160ms">
-          {['Строителна техника', 'Селскостопанска техника', 'Пътностроителна техника', 'Тежкотоварни автомобили'].map((t) => (
+          {['Мобилен сервиз', 'Сервиз и ремонт на багери', 'Пътностроителна техника', 'Индустриални машини', 'Софтуерен сервиз', 'Тежкотоварни автомобили'].map((t) => (
             <li class="flex items-center gap-3 rounded-xl border border-white/10 bg-graphite-900/60 px-4 py-3 text-sm font-semibold text-white"><Icon name="check" size={18} class="text-accent" />{t}</li>
           ))}
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- КЛЮЧОВИ УСЛУГИ -->
+  <section id="kakvo-pravim" class="border-y border-white/5 bg-graphite-950 py-24 sm:py-32">
+    <div class="container-x">
+      <div class="max-w-3xl">
+        <p class="reveal eyebrow">Havi 24 LTD</p>
+        <h2 class="reveal h2 mt-5">Мобилен сервиз за багери, индустриални машини и пътностроителна техника</h2>
+        <p class="reveal lead mt-6">ХАВИ 24 ООД е сервизът, който търсите за ремонт на багери и тежка техника в Пловдив. Работим в базата и с мобилен сервиз на обекта. Софтуерният сервиз покрива диагностика, калибровки и настройки на управляващите модули.</p>
+      </div>
+      <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {focus.map((s, i) => (
+          <article class="reveal card group" style={`--d:${(i % 3) * 80}ms`}>
+            <div class="icon-box transition group-hover:bg-accent group-hover:text-ink"><Icon name={s.icon} /></div>
+            <h3 class="mt-6 text-lg font-semibold text-white">{s.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-graphite-300">{s.text}</p>
+          </article>
+        ))}
       </div>
     </div>
   </section>
@@ -160,8 +213,8 @@ const homeLd = {
         <div class="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent/15 blur-3xl" aria-hidden="true"></div>
         <div class="relative grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-end">
           <div>
-            <p class="eyebrow">Софтуерни решения и оптимизация</p>
-            <h2 class="h2 mt-5">Софтуерна оптимизация на машините</h2>
+            <p class="eyebrow">Софтуерен сервиз</p>
+            <h2 class="h2 mt-5">Софтуерен сервиз и оптимизация на машините</h2>
             <p class="lead mt-6">Една от основните ни специалности. Оптимизираме софтуера на управляващите модули на строителна, пътностроителна, селскостопанска и тежкотоварна техника — за по-добра работа, по-ниски експлоатационни разходи и по-малко непланирани спирания.</p>
           </div>
           <div class="flex gap-4 rounded-2xl border border-accent/30 bg-accent/5 p-6">
@@ -244,7 +297,7 @@ const homeLd = {
       <div class="max-w-3xl">
         <p class="reveal eyebrow">Мобилен сервиз</p>
         <h2 class="reveal h2 mt-5 !text-4xl sm:!text-5xl lg:!text-6xl">Идваме при машината.</h2>
-        <p class="reveal lead mt-6" style="--d:100ms">Нашите мобилни екипи са оборудвани с инструменти и диагностика за работа на място — на строителния обект, в полето или на пътя. Обслужваме клиенти в цяла България.</p>
+        <p class="reveal lead mt-6" style="--d:100ms">Мобилният сервиз на Havi 24 LTD идва за ремонт на багери и пътностроителна техника на обекта. Екипите носят инструменти и диагностика — на строителния обект, в полето или на пътя, в цяла България.</p>
         <div class="reveal mt-10 flex flex-col gap-3 sm:flex-row" style="--d:160ms">
           <a href={COMPANY.phoneHref} class="btn btn-primary !px-8 !py-4"><Icon name="phone" size={20} />Повикай сервиз</a>
           <a href={COMPANY.viber} class="btn btn-ghost !px-8 !py-4"><Icon name="message-circle" size={20} />Viber</a>
@@ -302,6 +355,24 @@ const homeLd = {
       </div>
       <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {latest.map((r, i) => <div class="reveal" style={`--d:${i * 80}ms`}><RepairCard repair={r} /></div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ВЪПРОСИ -->
+  <section id="vuprosi" class="border-t border-white/5 py-24 sm:py-32">
+    <div class="container-x">
+      <div class="max-w-3xl">
+        <p class="reveal eyebrow">Въпроси</p>
+        <h2 class="reveal h2 mt-5">Сервиз багери, ремонт и софтуерен сервиз</h2>
+      </div>
+      <div class="mt-12 grid max-w-4xl gap-4">
+        {faqs.map((f, i) => (
+          <article class="reveal card hover:!border-white/10" style={`--d:${i * 60}ms`}>
+            <h3 class="text-lg font-semibold text-white">{f.q}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-graphite-300">{f.a}</p>
+          </article>
+        ))}
       </div>
     </div>
   </section>

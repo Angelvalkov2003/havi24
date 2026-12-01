@@ -1,5 +1,10 @@
-// Сменете домейна тук — използва се за canonical, sitemap, OG и JSON-LD.
-export const SITE_URL = 'https://havi24.bg';
+// Каноничен адрес за canonical, sitemap, OG и JSON-LD.
+// Докато няма собствен домейн, това е адресът във Vercel.
+// След като купите домейн, сменете го тук и добавете новата собственост в Google Search Console.
+export const SITE_URL = 'https://havi24.vercel.app';
+
+// Стойността от HTML тага в Google Search Console (само кодът, без meta). Празно = тагът не се печата.
+export const GOOGLE_SITE_VERIFICATION = '';
 
 export const COMPANY = {
   name: 'ХАВИ 24 ООД',
