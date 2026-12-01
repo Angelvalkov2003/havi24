@@ -4,7 +4,7 @@
 export const SITE_URL = 'https://havi24.vercel.app';
 
 // Стойността от HTML тага в Google Search Console (само кодът, без meta). Празно = тагът не се печата.
-export const GOOGLE_SITE_VERIFICATION = '';
+export const GOOGLE_SITE_VERIFICATION = 'M2Qwv770sBMEQJ6mdNg_88e2KtIS3Q_t-9laCopGZcQ';
 
 export const COMPANY = {
   name: 'ХАВИ 24 ООД',
