@@ -3,7 +3,7 @@ backend:
   name: github
   repo: Angelvalkov2003/havi24
   branch: main
-  base_url: https://havi24.bg
+  base_url: https://havi24ltd.com
   auth_endpoint: api/auth
   commit_messages:
     create: "Add repair {{slug}}"
@@ -13,8 +13,8 @@ backend:
     deleteMedia: "Delete {{path}}"
 
 locale: bg
-site_url: https://havi24.bg
-display_url: https://havi24.bg
+site_url: https://havi24ltd.com
+display_url: https://havi24ltd.com
 logo_url: /logo.png
 
 media_folder: public/uploads/remonti
