@@ -262,12 +262,8 @@ const homeLd = [
           </a>
         </div>
       </div>
-      <form class="reveal card !bg-graphite-900 !p-6 hover:!border-white/10 sm:!p-10" action={`https://formsubmit.co/${COMPANY.email}`} method="POST" enctype="multipart/form-data" style="--d:120ms">
-        <input type="hidden" name="_subject" value="Запитване за резервна част — havi24" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_captcha" value="false" />
-        <input type="hidden" name="_next" id="form-next" value="/blagodarim" />
-        <p class="hidden" aria-hidden="true"><label>Не попълвайте: <input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label></p>
+      <form id="parts-form" class="reveal card !bg-graphite-900 !p-6 hover:!border-white/10 sm:!p-10" action="/api/contact" method="POST" style="--d:120ms">
+        <p class="hidden" aria-hidden="true"><label>Не попълвайте: <input type="text" name="honey" tabindex="-1" autocomplete="off" /></label></p>
         <div class="grid gap-5 sm:grid-cols-2">
           <div><label class="label" for="f-name">Име *</label><input class="field" id="f-name" name="Име" required autocomplete="name" placeholder="Вашето име" /></div>
           <div><label class="label" for="f-phone">Телефон *</label><input class="field" id="f-phone" name="Телефон" type="tel" required autocomplete="tel" placeholder="+359 ..." /></div>
@@ -279,11 +275,12 @@ const homeLd = [
           <div class="sm:col-span-2">
             <label class="label" for="f-file">Снимка на частта</label>
             <label for="f-file" class="flex cursor-pointer items-center gap-4 rounded-xl border border-dashed border-white/15 bg-graphite-950 px-4 py-4 text-sm text-graphite-300 transition hover:border-accent">
-              <Icon name="upload" size={20} class="text-accent" /><span id="f-file-name">Изберете файл (JPG, PNG, до 5 MB)</span>
+              <Icon name="upload" size={20} class="text-accent" /><span id="f-file-name">Изберете файл (JPG, PNG, до 3 MB)</span>
             </label>
             <input class="sr-only" id="f-file" name="attachment" type="file" accept="image/*" />
           </div>
         </div>
+        <p id="form-error" class="mt-4 hidden text-sm font-semibold text-red-400" role="alert"></p>
         <button type="submit" class="btn btn-primary mt-8 w-full !py-4 text-base sm:w-auto">Изпрати запитване<Icon name="arrow-right" size={18} /></button>
       </form>
     </div>
@@ -412,9 +409,62 @@ const homeLd = [
 </Layout>
 
 <script>
-  const f = document.getElementById('f-file') as HTMLInputElement | null;
-  const n = document.getElementById('f-file-name');
-  f?.addEventListener('change', () => { if (n && f.files?.[0]) n.textContent = f.files[0].name; });
-  const next = document.getElementById('form-next') as HTMLInputElement | null;
-  if (next) next.value = new URL('/blagodarim', location.origin).href;
+  const form = document.getElementById('parts-form') as HTMLFormElement | null;
+  const fileInput = document.getElementById('f-file') as HTMLInputElement | null;
+  const fileName = document.getElementById('f-file-name');
+  const errorEl = document.getElementById('form-error');
+  fileInput?.addEventListener('change', () => { if (fileName && fileInput.files?.[0]) fileName.textContent = fileInput.files[0].name; });
+
+  const value = (name: string) => String(new FormData(form!).get(name) ?? '').trim();
+  const showError = (text: string) => {
+    if (!errorEl) return;
+    errorEl.textContent = text;
+    errorEl.classList.remove('hidden');
+  };
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    errorEl?.classList.add('hidden');
+    const button = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+    const file = fileInput?.files?.[0];
+    if (file && file.size > 3 * 1024 * 1024) {
+      showError('Снимката трябва да е до 3 MB.');
+      return;
+    }
+    if (button) button.disabled = true;
+    try {
+      let fileData: string | undefined;
+      if (file) {
+        fileData = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || '').split(',')[1] || '');
+          reader.onerror = () => reject(reader.error);
+          reader.readAsDataURL(file);
+        });
+      }
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: value('Име'),
+          phone: value('Телефон'),
+          brand: value('Марка'),
+          model: value('Модел'),
+          serial: value('Сериен номер'),
+          part: value('Каталожен номер'),
+          message: value('Съобщение'),
+          honey: value('honey'),
+          fileName: file?.name,
+          fileType: file?.type,
+          file: fileData,
+        }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || 'Писмото не беше изпратено.');
+      location.href = '/blagodarim';
+    } catch (error) {
+      showError(error instanceof Error ? error.message : 'Писмото не беше изпратено.');
+      if (button) button.disabled = false;
+    }
+  });
 </script>
